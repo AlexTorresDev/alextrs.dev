@@ -25,7 +25,7 @@ const {
 	<body>
 		<div
 			class:list={[
-				'flex flex-col bg-neutral-50! dark:bg-neutral-900! bg-[radial-gradient(var(--color-primary),transparent_35%)_no-repeat_-175vw_-70vh/250vw_300vh,radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_33%,transparent),transparent)_no-repeat_calc(100%+4rem*6)_calc(3.8rem*-7)/calc(3.5rem*12)_calc(3.5rem*19),radial-gradient(closest-side,#38bdf855,transparent)_no-repeat_90%_-10%/28rem_28rem,radial-gradient(closest-side,#f59e0b33,transparent)_no-repeat_-10%_120%/24rem_24rem] dark:bg-[radial-gradient(color-mix(in_srgb,var(--color-primary)_50%,transparent),transparent_35%)_no-repeat_-175vw_-70vh/250vw_300vh,radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_21%,transparent),transparent)_no-repeat_calc(100%+4rem*6)_calc(3.8rem*-7)/calc(3.5rem*12)_calc(3.5rem*19),radial-gradient(closest-side,#38bdf822,transparent)_no-repeat_90%_-10%/28rem_28rem,radial-gradient(closest-side,#f59e0b1f,transparent)_no-repeat_-10%_120%/24rem_24rem]',
+				'site-shell flex flex-col bg-neutral-50! dark:bg-neutral-900! bg-[radial-gradient(var(--color-primary),transparent_35%)_no-repeat_-175vw_-70vh/250vw_300vh,radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_33%,transparent),transparent)_no-repeat_calc(100%+4rem*6)_calc(3.8rem*-7)/calc(3.5rem*12)_calc(3.5rem*19),radial-gradient(closest-side,#38bdf855,transparent)_no-repeat_90%_-10%/28rem_28rem,radial-gradient(closest-side,#f59e0b33,transparent)_no-repeat_-10%_120%/24rem_24rem] dark:bg-[radial-gradient(color-mix(in_srgb,var(--color-primary)_50%,transparent),transparent_35%)_no-repeat_-175vw_-70vh/250vw_300vh,radial-gradient(closest-side,color-mix(in_srgb,var(--color-primary)_21%,transparent),transparent)_no-repeat_calc(100%+4rem*6)_calc(3.8rem*-7)/calc(3.5rem*12)_calc(3.5rem*19),radial-gradient(closest-side,#38bdf822,transparent)_no-repeat_90%_-10%/28rem_28rem,radial-gradient(closest-side,#f59e0b1f,transparent)_no-repeat_-10%_120%/24rem_24rem]',
 				{ 'h-screen': is404 }
 			]}
 		>
@@ -48,17 +48,44 @@ const {
 			const isChristmas = month === 11 || (month === 0 && day <= 7)
 
 			if (isChristmas) {
-				const createSnow = (color: string) => {
+				type SnowEffectElement = HTMLElement & {
+					componentOnReady: () => Promise<unknown>
+				}
+
+				let snowInitialization:
+					| { root: HTMLElement; promise: Promise<SnowEffectElement> }
+					| undefined
+
+				const getSnowEffect = (root: HTMLElement) => {
+					if (!snowInitialization || snowInitialization.root !== root) {
+						const promise = customElements.whenDefined('snow-effect').then(async () => {
+							let snow = root.querySelector('snow-effect') as SnowEffectElement | null
+							if (!snow) {
+								snow = document.createElement('snow-effect') as SnowEffectElement
+								root.appendChild(snow)
+							}
+							await snow.componentOnReady()
+							return snow
+						})
+						snowInitialization = { root, promise }
+					}
+
+					return snowInitialization.promise
+				}
+
+				const createSnow = async (color: string) => {
 					const root = document.getElementById('snow-root')
 					if (!root) return
-					let snow = root.querySelector('snow-effect')
-					if (!snow) {
-						snow = document.createElement('snow-effect')
+					const snow = await getSnowEffect(root)
+					if (snow.getAttribute('flakes') !== '200') {
 						snow.setAttribute('flakes', '200')
-						snow.setAttribute('speed', '1')
-						root.appendChild(snow)
 					}
-					snow.setAttribute('color', color)
+					if (snow.getAttribute('speed') !== '1') {
+						snow.setAttribute('speed', '1')
+					}
+					if (snow.getAttribute('color') !== color) {
+						snow.setAttribute('color', color)
+					}
 				}
 
 				const resolveTheme = () => {
@@ -74,10 +101,16 @@ const {
 				const update = () => {
 					const theme = resolveTheme()
 					const color = theme === 'dark' ? '#FFFFFF' : '#87CEEB'
-					createSnow(color)
+					void createSnow(color)
 				}
 
-				update()
+				const activateChristmasTheme = () => {
+					document.documentElement.classList.add('christmas-theme')
+					update()
+				}
+
+				activateChristmasTheme()
+				document.addEventListener('astro:after-swap', activateChristmasTheme)
 
 				const observer = new MutationObserver(update)
 				observer.observe(document.documentElement, {

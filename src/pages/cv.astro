@@ -11,13 +11,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 		</h1>
 
 		<div class="mt-12 mb-8">
-			<span class="text-2xl font-bold dark:text-white">Experiencia</span>
+			<span class="christmas-tree text-2xl font-bold dark:text-white">
+				Experiencia
+			</span>
 		</div>
 
 		<div class="relative">
 			<span
 				class="absolute top-0 bottom-0 left-3 w-0.5 bg-linear-to-b from-primary/20 to-sky-400/20 md:left-1/2"
-				aria-hidden="true"></span>
+				aria-hidden="true"
+			></span>
 			<ol class="relative space-y-8">
 				<TimeLineElement
 					title="Consultor"
@@ -29,9 +32,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					<p class="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
 						Desarrollo de nuvas funcionalidades para la tesorería de Banco ITAU:
 					</p>
-					<ul
-						class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc"
-					>
+					<ul class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc">
 						<li>SQL Server</li>
 						<li>Backend en C#</li>
 					</ul>
@@ -47,9 +48,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					<p class="mt-3 text-sm text-neutral-600 dark:text-neutral-300">
 						Desarrollo de aplicativos para Bancolombia:
 					</p>
-					<ul
-						class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc"
-					>
+					<ul class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc">
 						<li>Backend con SpringBoot y Java</li>
 						<li>Frontend con NextJS, Angular</li>
 						<li>Pruebas unitarias con Mockito y Jest</li>
@@ -64,9 +63,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					modality="En remoto"
 					side="left"
 				>
-					<ul
-						class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc"
-					>
+					<ul class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc">
 						<li>
 							Desarrollo de aplicativo móvil Lending para Tigo Millicom con
 							Flutter
@@ -82,9 +79,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					modality="En remoto"
 					side="right"
 				>
-					<ul
-						class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc"
-					>
+					<ul class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc">
 						<li>
 							Desarrollo de aplicativo web en Angular para universidad de
 							Cundinamarca.
@@ -101,9 +96,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					modality="Híbrido"
 					side="left"
 				>
-					<ul
-						class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc"
-					>
+					<ul class="mt-3 space-y-2 pl-5 text-sm text-neutral-600 dark:text-neutral-300 list-disc">
 						<li>
 							Desarrollo de aplicativos móviles con Flutter para municipio de
 							Sopó.
@@ -130,13 +123,16 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 		</div>
 
 		<div class="mt-12 mb-8">
-			<span class="text-2xl font-bold dark:text-white">Educación</span>
+			<span class="christmas-tree text-2xl font-bold dark:text-white">
+				Educación
+			</span>
 		</div>
 
 		<div class="relative">
 			<span
 				class="absolute top-0 bottom-0 left-3 w-0.5 bg-linear-to-b from-primary/20 to-sky-400/20 md:left-1/2"
-				aria-hidden="true"></span>
+				aria-hidden="true"
+			></span>
 			<ol class="relative space-y-8">
 				<TimeLineElement
 					title="Ingeniero Telemático"
@@ -154,24 +150,22 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 		</div>
 
 		<div class="mt-12 mb-8">
-			<div class="text-2xl font-bold dark:text-white">
-				Conocimentos y aptitudes
+			<div class="christmas-tree text-2xl font-bold dark:text-white">
+				Conocimientos y aptitudes
 			</div>
 		</div>
 
 		<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-			{
-				skills.map(({ label, icon: Icon, tone }) => (
-					<li class="flex items-center gap-3 rounded-full border border-slate-900/10 bg-white/60 px-3 py-2 text-slate-800 shadow-[0_8px_20px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-white/10 dark:text-slate-200">
-						<span
-							class={`flex h-8 w-8 items-center justify-center rounded-full ${tone}`}
-						>
-							<Icon class="h-4 w-4" />
-						</span>
-						<span class="text-sm font-semibold">{label}</span>
-					</li>
-				))
-			}
+			{skills.map(({ label, icon: Icon, tone }) => (
+				<li class="flex items-center gap-3 rounded-full border border-slate-900/10 bg-white/60 px-3 py-2 text-slate-800 shadow-[0_8px_20px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-white/10 dark:text-slate-200">
+					<span
+						class={`flex h-8 w-8 items-center justify-center rounded-full ${tone}`}
+					>
+						<Icon class="h-4 w-4" />
+					</span>
+					<span class="text-sm font-semibold">{label}</span>
+				</li>
+			))}
 		</ul>
 	</section>
 </BaseLayout>

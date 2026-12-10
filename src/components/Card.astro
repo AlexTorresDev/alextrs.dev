@@ -3,7 +3,16 @@ import { Image } from 'astro:assets'
 import { Pause, Rocket, X } from '@lucide/astro'
 import Badge from '@/components/Badge.astro'
 
-const { title, img, desc, url, badge, tags, target = '_blank' } = Astro.props
+const {
+	title,
+	img,
+	desc,
+	url,
+	badge,
+	tags,
+	target = '_blank',
+	loading = 'lazy'
+} = Astro.props
 
 const statusConfig: Record<string, any> = {
 	development: {
@@ -48,6 +57,7 @@ const StatusIcon = status?.icon
 				format="webp"
 				width={750}
 				height={468}
+				loading={loading}
 			/>
 		)
 	}

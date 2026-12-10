@@ -9,3 +9,63 @@
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+.christmas-hat {
+  position: absolute;
+  top: -0.65rem;
+  left: 0.1rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: rotate(-18deg);
+  transition: opacity 200ms ease;
+}
+
+html.christmas-theme .christmas-hat {
+  opacity: 1;
+}
+
+html.christmas-theme .christmas-tree::before {
+  content: ' 🎄';
+}
+
+html.christmas-theme header::before {
+  position: absolute;
+  z-index: 1;
+  top: -7px;
+  right: 0;
+  left: 0;
+  height: 18px;
+  background-image:
+    linear-gradient(180deg, transparent 0 6px, #475569 6px 7px, transparent 7px),
+    radial-gradient(circle at 8px 11px, #f87171 0 3px, transparent 4px),
+    radial-gradient(circle at 20px 11px, #facc15 0 3px, transparent 4px),
+    radial-gradient(circle at 32px 11px, #4ade80 0 3px, transparent 4px),
+    radial-gradient(circle at 44px 11px, #60a5fa 0 3px, transparent 4px);
+  background-repeat: repeat-x;
+  background-size: 56px 18px;
+  content: '';
+  filter: drop-shadow(0 0 3px rgb(250 204 21 / 65%));
+  pointer-events: none;
+  animation: christmas-lights 2s ease-in-out infinite alternate;
+}
+
+@keyframes christmas-lights {
+  from {
+    filter: brightness(0.85) drop-shadow(0 0 2px rgb(250 204 21 / 45%));
+  }
+
+  to {
+    filter: brightness(1.15) drop-shadow(0 0 5px rgb(250 204 21 / 80%));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-hat,
+  html.christmas-theme header::before,
+  html.christmas-theme .skill-card {
+    animation: none;
+    transition: none;
+  }
+}
