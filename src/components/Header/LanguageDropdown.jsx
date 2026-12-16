@@ -58,13 +58,13 @@ export default function LanguageDropdown({ currentLang, route }) {
       <ul
         class={`absolute right-0 z-30 mt-2 min-w-45 rounded-2xl border border-neutral-200 bg-white/95 p-2 shadow-xl backdrop-blur transition ${
           open ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 -translate-y-2"
-        } dark:border-neutral-700 dark:bg-neutral-900/95`}
+        } dark:border-neutral-700 dark:bg-neutral-900/95 [&>*:nth-child(odd)]:mb-1.5`}
         role="listbox"
       >
         {Object.entries(languages).map(([lang, label]) => {
           const isActive = lang === currentLang;
           return (
-            <li key={lang} style="margin-bottom: 6px;">
+            <li key={lang} role="option" aria-selected={isActive}>
               <a
                 href={getHref(lang)}
                 class={`flex items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition ${

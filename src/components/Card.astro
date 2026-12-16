@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets'
-import { Pause, Rocket, X } from '@lucide/astro'
 import Badge from '@/components/Badge.astro'
 
 const {
@@ -13,91 +12,82 @@ const {
 	target = '_blank',
 	loading = 'lazy'
 } = Astro.props
-
-const statusConfig: Record<string, any> = {
-	development: {
-		icon: Rocket,
-		accent: 'text-green-600',
-		dot: 'bg-green-600',
-		glow: 'before:bg-green-600/30 dark:before:bg-green-600/30'
-	},
-	paused: {
-		icon: Pause,
-		accent: 'text-sky-600',
-		dot: 'bg-sky-500',
-		glow: 'before:bg-sky-500/30 dark:before:bg-sky-400/30'
-	},
-	cancelled: {
-		icon: X,
-		accent: 'text-rose-600',
-		dot: 'bg-rose-500',
-		glow: 'before:bg-rose-500/30 dark:before:bg-rose-400/30'
-	}
-}
-
-const status = badge && statusConfig[badge]
-const StatusIcon = status?.icon
 ---
 
 <a
 	href={url}
 	target={target}
-	class:list={[
-		'group flex flex-col items-center relative overflow-hidden rounded-3xl border border-slate-200/60 bg-white/60 shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:flex-row dark:border-white/10 dark:bg-white/5',
-		'before:absolute before:bottom-0 before:inset-e-0 before:h-28 before:w-28 before:rounded-full before:blur-[3.5rem]',
-		status?.glow
-	]}
+	rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+	class="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/80 shadow-[0_8px_35px_rgba(20,30,15,0.06)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_20px_55px_rgba(20,30,15,0.12)] dark:border-white/10 dark:bg-white/[0.035] dark:shadow-[0_12px_40px_rgba(0,0,0,0.15)] dark:hover:border-primary/35 dark:hover:shadow-[0_24px_65px_rgba(0,0,0,0.3)]"
 >
 	{
 		img && (
-			<Image
-				class="max-w-full md:max-w-[18rem] object-cover w-full rounded-t-3xl md:rounded-none md:rounded-s-3xl"
-				src={img}
-				alt={title}
-				format="webp"
-				width={750}
-				height={468}
-				loading={loading}
-			/>
+			<div class="project-image-frame relative aspect-16/10 w-full overflow-hidden border-b border-neutral-200/70 dark:border-white/10">
+				<Image
+					class="h-full w-full object-cover overflow-hidden rounded-3xl p-3 transition duration-500 group-hover:scale-[1.03] sm:p-5"
+					src={img}
+					alt={`${title} preview`}
+					format="webp"
+					width={750}
+					height={468}
+					loading={loading}
+				/>
+			</div>
 		)
 	}
 
-	{status && (
-		<span
-			class:list={[
-				'absolute top-5 right-5 inline-flex h-8 w-8 items-center justify-center rounded-full shadow-sm',
-				status.dot
-			]}
-			aria-hidden="true"
-		>
-			{StatusIcon && <StatusIcon class="h-4 w-4 text-white" />}
-		</span>
-	)}
-
-	<div class="flex flex-col h-full justify-between p-5 w-full leading-normal">
-		<div>
-			<div class="mb-2">
-				<h5 class="text-2xl font-bold tracking-tight text-neutral-800 dark:text-white">
-					{title}
-				</h5>
-			</div>
+	<div class="flex flex-1 flex-col p-5 sm:p-6">
+		<div class="flex items-start justify-between gap-3">
+			<h3 class="text-xl font-bold tracking-tight text-neutral-900 transition-colors group-hover:text-primary dark:text-white">
+				{title}
+			</h3>
 			{badge && <Badge text={badge} />}
-			<p class="my-3 font-normal text-neutral-700 dark:text-neutral-400">
-				{desc}
-			</p>
 		</div>
 
-		<div
-			class="flex items-center justify-start flex-wrap gap-2 md:flex-nowrap md:justify-end"
-		>
-			{
-				tags &&
-					tags.map((tag: string) => (
-						<span class="text-xs font-semibold me-2 px-2.5 py-0.5 rounded-full border border-neutral-200/80 bg-white/60 text-neutral-700 shadow-sm dark:border-neutral-700 dark:bg-white/5 dark:text-neutral-300">
+		<p class="mt-3 line-clamp-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+			{desc}
+		</p>
+
+		<div class="mt-auto flex items-end justify-between gap-4 pt-5 dark:border-white/10">
+			<div class="flex flex-wrap gap-2">
+				{
+					tags?.map((tag: string) => (
+						<span class="rounded-md border border-neutral-200/80 bg-neutral-50/80 px-2.5 py-1 font-mono text-[0.68rem] font-medium text-neutral-600 dark:border-white/10 dark:bg-white/[0.035] dark:text-neutral-300">
 							{tag}
 						</span>
 					))
-			}
+				}
+			</div>
+			<span
+				class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-200/80 text-neutral-500 transition group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-primary dark:border-white/10 dark:text-neutral-400"
+				aria-hidden="true"
+			>
+				<svg
+					class="h-4 w-4"
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.8"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M7 17 17 7M7 7h10v10" />
+				</svg>
+			</span>
 		</div>
 	</div>
 </a>
+
+<style>
+	.project-image-frame {
+		background:
+			radial-gradient(ellipse at 50% 40%, rgb(183 239 105 / 9%), transparent 70%),
+			linear-gradient(135deg, rgb(245 247 239), rgb(233 237 225));
+	}
+
+	:global(.dark) .project-image-frame {
+		background:
+			radial-gradient(ellipse at 50% 40%, rgb(183 239 105 / 8%), transparent 70%),
+			linear-gradient(135deg, #171b16, #101310);
+	}
+</style>

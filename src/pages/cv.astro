@@ -5,23 +5,41 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 ---
 
 <BaseLayout title="Hoja de Vida">
-	<section>
-		<h1 class="text-3xl font-bold dark:text-white mb-5">
-			🎉 Hoja de vida
-		</h1>
+	<section class="cv-page">
+		<header class="resume-hero mb-16 grid gap-8 rounded-3xl p-7 md:grid-cols-[1.4fr_0.6fr] md:items-end md:p-10">
+			<div>
+				<p class="terminal-label mb-5">&gt; perfil profesional / cv</p>
+				<h1 class="text-4xl font-bold tracking-tight text-neutral-900 md:text-6xl dark:text-white">
+					Hoja de vida<span class="text-primary">.</span>
+				</h1>
+				<p class="mt-5 max-w-2xl text-base leading-7 text-neutral-600 md:text-lg dark:text-neutral-400">
+					Desarrollador e ingeniero telemático con experiencia creando aplicaciones web y móviles para distintos sectores.
+				</p>
+			</div>
+			<div class="grid grid-cols-2 gap-6 pt-6 md:pl-6 md:pt-0">
+				<div class="resume-summary-stat">
+					<p class="font-mono text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white">7+</p>
+					<p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Años de experiencia</p>
+				</div>
+				<div class="resume-summary-stat">
+					<p class="font-mono text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white">2019</p>
+					<p class="mt-2 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">Inicio de trayectoria</p>
+				</div>
+			</div>
+		</header>
 
-		<div class="mt-12 mb-8">
-			<span class="christmas-tree text-2xl font-bold dark:text-white">
-				Experiencia
-			</span>
-		</div>
+		<section class="mb-16">
+			<div class="resume-section-heading">
+				<p class="terminal-label mb-2">&gt; 01 / trayectoria</p>
+				<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">Experiencia</h2>
+			</div>
 
-		<div class="relative">
-			<span
-				class="absolute top-0 bottom-0 left-3 w-0.5 bg-linear-to-b from-primary/20 to-sky-400/20 md:left-1/2"
-				aria-hidden="true"
-			></span>
-			<ol class="relative space-y-8">
+			<div class="resume-timeline relative mx-auto max-w-5xl">
+				<span
+					class="resume-timeline-line absolute bottom-0 left-3 top-0 w-px md:left-1/2"
+					aria-hidden="true"
+				></span>
+				<ol class="relative space-y-8">
 				<TimeLineElement
 					title="Consultor"
 					date="Nov 2025 - actualmente"
@@ -120,20 +138,21 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					</ul>
 				</TimeLineElement>
 			</ol>
-		</div>
+			</div>
+		</section>
 
-		<div class="mt-12 mb-8">
-			<span class="christmas-tree text-2xl font-bold dark:text-white">
-				Educación
-			</span>
-		</div>
+		<section class="mb-16">
+			<div class="resume-section-heading">
+				<p class="terminal-label mb-2">&gt; 02 / formación</p>
+				<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">Educación</h2>
+			</div>
 
-		<div class="relative">
-			<span
-				class="absolute top-0 bottom-0 left-3 w-0.5 bg-linear-to-b from-primary/20 to-sky-400/20 md:left-1/2"
-				aria-hidden="true"
-			></span>
-			<ol class="relative space-y-8">
+			<div class="resume-timeline relative mx-auto max-w-5xl">
+				<span
+					class="resume-timeline-line absolute bottom-0 left-3 top-0 w-px md:left-1/2"
+					aria-hidden="true"
+				></span>
+				<ol class="relative space-y-8">
 				<TimeLineElement
 					title="Ingeniero Telemático"
 					date="2022 - 2025"
@@ -147,25 +166,24 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 					side="right"
 				/>
 			</ol>
-		</div>
-
-		<div class="mt-12 mb-8">
-			<div class="christmas-tree text-2xl font-bold dark:text-white">
-				Conocimientos y aptitudes
 			</div>
-		</div>
+		</section>
 
-		<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-			{skills.map(({ label, icon: Icon, tone }) => (
-				<li class="flex items-center gap-3 rounded-full border border-slate-900/10 bg-white/60 px-3 py-2 text-slate-800 shadow-[0_8px_20px_rgba(15,23,42,0.08)] backdrop-blur-md dark:border-white/10 dark:bg-white/10 dark:text-slate-200">
-					<span
-						class={`flex h-8 w-8 items-center justify-center rounded-full ${tone}`}
-					>
-						<Icon class="h-4 w-4" />
-					</span>
-					<span class="text-sm font-semibold">{label}</span>
-				</li>
-			))}
-		</ul>
+		<section class="mb-12">
+			<div class="resume-section-heading">
+				<p class="terminal-label mb-2">&gt; 03 / stack</p>
+				<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">Conocimientos y aptitudes</h2>
+			</div>
+			<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+				{skills.map(({ label, icon: Icon, tone }) => (
+					<li class="resume-skill flex items-center gap-3 rounded-2xl px-4 py-3 text-neutral-800 dark:text-neutral-200">
+						<span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}>
+							<Icon class="h-4 w-4" />
+						</span>
+						<span class="text-sm font-semibold">{label}</span>
+					</li>
+				))}
+			</ul>
+		</section>
 	</section>
 </BaseLayout>

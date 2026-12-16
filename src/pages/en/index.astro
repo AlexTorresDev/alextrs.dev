@@ -11,40 +11,66 @@ const lang = getLangFromUrl(Astro.url)
 ---
 
 <BaseLayout>
-	<div class="pb-12 mt-5">
-		<div class="mt-12">
-			<span class="block mb-1 text-xl py-1 dark:text-white/70">Hi 👋</span>
-			<h1
-				class="mb-4 text-4xl font-extrabold leading-none tracking-tight text-neutral-800 md:text-5xl lg:text-6xl dark:text-white"
-			>
-				I'm Alex
+	<div class="grid items-center gap-12 pb-20 pt-6 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16 lg:pb-28">
+		<section>
+			<p class="terminal-label mb-6">&gt; profile / developer</p>
+			<h1 class="hero-title mb-5 text-neutral-900 dark:text-white">
+				I'm Alex<span class="text-primary">.</span>
 			</h1>
-			<span
-				class="block mb-1 text-3xl py-3 font-bold text-primary contrast-200"
-			>
+			<p class="mb-6 max-w-2xl text-xl font-semibold text-neutral-700 md:text-2xl dark:text-neutral-200">
 				Developer and Telematics Engineer
-			</span>
-		</div>
+			</p>
+			<p class="max-w-2xl text-base leading-8 text-neutral-600 md:text-lg dark:text-neutral-400">
+				I have over seven years of experience in mobile and web application
+				development. I took on the challenge of transitioning from JSF to Angular,
+				React, and Spring Boot for new projects. I also developed a mobile app for
+				an American company to manage its fleet and track its vehicles’ locations.
+				I built a mobile and web platform for the Sopó City Hall, and I have
+				contributed to projects for well-known banks.
+			</p>
+			<div class="mt-8">
+				<Social />
+			</div>
+		</section>
 
-		<p
-			class="py-2 text-lg font-normal text-neutral-600 lg:text-xl dark:text-neutral-400"
-		>
-			I have over seven years of experience in mobile and web application
-			development. I took on the challenge of transitioning from JSF to Angular,
-			React, and Spring Boot for new projects. I also developed a mobile app for
-			an American company to manage its fleet and track its vehicles’ locations.
-			I built a mobile and web platform for the Sopó City Hall, and I have
-			contributed to projects for well-known banks.
-		</p>
-		<div class="mt-8">
-			<Social />
-		</div>
+		<aside class="hero-panel rounded-3xl p-6 md:p-8">
+			<div class="mb-8 flex items-center justify-between border-b border-neutral-200/70 pb-4 dark:border-white/10">
+				<span class="terminal-label">&gt; overview</span>
+				<span class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
+					<span class="h-2 w-2 rounded-full bg-primary"></span>
+					BOGOTÁ, CO
+				</span>
+			</div>
+			<div class="grid grid-cols-2 gap-3">
+				<div class="metric-card rounded-2xl p-4">
+					<p class="font-mono text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">7+</p>
+					<p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">Years of experience</p>
+				</div>
+				<div class="metric-card rounded-2xl p-4">
+					<p class="font-mono text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">Web</p>
+					<p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">and mobile apps</p>
+				</div>
+			</div>
+			<div class="mt-6">
+				<p class="terminal-label mb-3">&gt; technologies</p>
+				<div class="flex flex-wrap gap-2">
+					{['Java', 'Angular', 'React', 'Flutter', 'SQL'].map((technology) => (
+						<span class="rounded-lg border border-neutral-200/80 px-3 py-1.5 font-mono text-xs text-neutral-600 dark:border-white/10 dark:text-neutral-300">
+							{technology}
+						</span>
+					))}
+				</div>
+			</div>
+		</aside>
 	</div>
 
-	<div class="mb-12">
-		<h2 class="text-3xl font-bold dark:text-white mb-5 mt-28">🎊 Projects</h2>
+	<section class="mb-12">
+		<div class="mb-8 flex flex-col gap-2 border-b border-neutral-200/70 pb-5 dark:border-white/10">
+			<p class="terminal-label">&gt; selected work</p>
+			<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">Projects</h2>
+		</div>
 
-		<div class="flex flex-col gap-8">
+		<div class="grid gap-5 md:grid-cols-2">
 			{
 				projects.map((project, index) => (
 					<Card
@@ -59,5 +85,5 @@ const lang = getLangFromUrl(Astro.url)
 				))
 			}
 		</div>
-	</div>
+	</section>
 </BaseLayout>

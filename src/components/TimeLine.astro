@@ -46,18 +46,22 @@ const MarkerIcon = ModalityIcon || Icon
 				: 'md:justify-start md:-ml-13'
 		]}
 	>
-		<time
+		<div
 			class:list={[
-				'text-sm text-slate-500 dark:text-slate-400 order-2 md:order-2',
+				'order-2 text-sm text-neutral-500 dark:text-neutral-400 md:order-2',
 				side === 'left' ? 'md:order-1 md:text-right md:pr-5' : 'md:order-2 md:pl-5'
 			]}
 		>
-			{date && <span class="block">{date}</span>}
-			{subtitle}
-		</time>
+			{date && (
+				<time class="mb-1 block font-mono text-xs font-semibold uppercase tracking-wide text-primary">
+					{date}
+				</time>
+			)}
+			<span class="block leading-relaxed">{subtitle}</span>
+		</div>
 		<span
 			class:list={[
-				'order-1 md:order-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white border border-primary/40 -ml-10.5 md:ml-0',
+				'order-1 -ml-10.5 inline-flex h-8 w-8 items-center justify-center rounded-xl border border-primary/30 bg-neutral-50 text-primary shadow-sm md:order-1 md:ml-0 dark:bg-[#101310]',
 				side === 'left' ? 'md:order-2 md:-mr-10' : 'md:order-1 md:-ml-10'
 			]}
 			title={modality || title}
@@ -66,9 +70,9 @@ const MarkerIcon = ModalityIcon || Icon
 		</span>
 	</div>
 
-	<div class="mt-2 rounded-2xl bg-linear-to-br from-primary/35 to-sky-400/25 ml-9 md:ml-0">
-		<div class="rounded-2xl bg-white/70 p-6 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:bg-white/10">
-			<h3 class="mb-1 text-lg font-semibold text-neutral-800 dark:text-white">
+	<div class="ml-9 mt-3 rounded-2xl border border-neutral-200/80 bg-white/75 shadow-[0_8px_30px_rgba(20,30,15,0.05)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-xl md:ml-0 dark:border-white/10 dark:bg-white/[0.035] dark:shadow-[0_8px_30px_rgba(0,0,0,0.15)]">
+		<div class="rounded-2xl p-5 md:p-6">
+			<h3 class="mb-2 text-lg font-semibold tracking-tight text-neutral-900 dark:text-white">
 				{title}
 			</h3>
 			<div class="text-sm font-normal leading-relaxed text-neutral-600 dark:text-neutral-300 space-y-3">
