@@ -1,14 +1,15 @@
 ---
 import { getLangFromUrl, useTranslations } from '@/i18n/utils'
+import type { ProjectStatus } from '@/data/projects'
 
 type Props = {
-	text: string
+	text: ProjectStatus | 'coming-soon'
 }
 const { text }: Props = Astro.props
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
-const label = t(text as Parameters<typeof t>[0]) || text
+const label = t(text)
 ---
 
 <span

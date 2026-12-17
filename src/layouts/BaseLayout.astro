@@ -3,16 +3,16 @@ import BaseHead from '@/components/BaseHead.astro'
 import Header from '@/components/Header/Header.astro'
 import Footer from '@/components/Footer.astro'
 
-import { SITE_TITLE, SITE_DESCRIPTION } from '../config'
-
 import { getLangFromUrl } from '../i18n/utils'
+import { seoConfig } from '../../utils/seoConfig'
 
 const lang = getLangFromUrl(Astro.url)
+const metadata = seoConfig.locales[lang]
 
 const {
 	image,
-	title = SITE_TITLE,
-	description = SITE_DESCRIPTION,
+	title = metadata.title,
+	description = metadata.description,
 	is404 = false
 } = Astro.props
 ---
@@ -29,7 +29,7 @@ const {
 				{ 'h-screen': is404 }
 			]}
 		>
-			<Header title={SITE_TITLE} />
+			<Header />
 			<div class:list={['md:flex md:justify-center', { 'm-auto': is404 }]}>
 				<main class="relative mx-auto w-full max-w-6xl px-6 py-12 md:px-10 md:py-16">
 					<slot />
@@ -39,7 +39,6 @@ const {
 		</div>
 
 		<div id="snow-root" aria-hidden="true"></div>
-		<script src="https://unpkg.com/@le-pepe/snow-effect"></script>
 		<script>
 			const now = new Date()
 			const month = now.getMonth()
@@ -52,21 +51,47 @@ const {
 					componentOnReady: () => Promise<unknown>
 				}
 
+				let snowScriptPromise: Promise<void> | undefined
 				let snowInitialization:
-					| { root: HTMLElement; promise: Promise<SnowEffectElement> }
-					| undefined
+					{ root: HTMLElement; promise: Promise<SnowEffectElement> } | undefined
+
+				const loadSnowEffect = () => {
+					if (customElements.get('snow-effect')) return Promise.resolve()
+					if (!snowScriptPromise) {
+						snowScriptPromise = new Promise((resolve, reject) => {
+							const script = document.createElement('script')
+							script.src = 'https://unpkg.com/@le-pepe/snow-effect@0.1.13'
+							script.type = 'module'
+							script.async = true
+							script.onload = () => resolve()
+							script.onerror = () => {
+								snowScriptPromise = undefined
+								reject(new Error('Failed to load the seasonal snow effect'))
+							}
+							document.head.appendChild(script)
+						})
+					}
+
+					return snowScriptPromise
+				}
 
 				const getSnowEffect = (root: HTMLElement) => {
 					if (!snowInitialization || snowInitialization.root !== root) {
-						const promise = customElements.whenDefined('snow-effect').then(async () => {
-							let snow = root.querySelector('snow-effect') as SnowEffectElement | null
-							if (!snow) {
-								snow = document.createElement('snow-effect') as SnowEffectElement
-								root.appendChild(snow)
-							}
-							await snow.componentOnReady()
-							return snow
-						})
+						const promise = loadSnowEffect()
+							.then(() => customElements.whenDefined('snow-effect'))
+							.then(async () => {
+								let snow = root.querySelector(
+									'snow-effect'
+								) as SnowEffectElement | null
+								if (!snow) {
+									snow = document.createElement(
+										'snow-effect'
+									) as SnowEffectElement
+									root.appendChild(snow)
+								}
+								await snow.componentOnReady()
+								return snow
+							})
 						snowInitialization = { root, promise }
 					}
 
@@ -100,8 +125,13 @@ const {
 
 				const update = () => {
 					const theme = resolveTheme()
-					const color = theme === 'dark' ? '#FFFFFF' : '#87CEEB'
-					void createSnow(color)
+					const color = theme === 'dark' ? 'white' : '#87CEEB'
+					void createSnow(color).catch((error: unknown) => {
+						console.error(
+							'Unable to initialize the seasonal snow effect',
+							error
+						)
+					})
 				}
 
 				const activateChristmasTheme = () => {

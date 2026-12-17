@@ -1,174 +1,209 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @source inline("{text,bg,border}-{red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose,slate,gray,zinc,neutral,stone,taupe,mauve,mist,olive}-{50,{100..900..100},950}");
 @source inline("bg-{red,orange,amber,yellow,lime,green,emerald,teal,cyan,sky,blue,indigo,violet,purple,fuchsia,pink,rose,slate,gray,zinc,neutral,stone,taupe,mauve,mist,olive}-{50,{100..900..100},950}/{0,{5..95..5},100}");
 @source inline("{text,bg,border}-{black,white,transparent}");
 
 @theme {
-  --color-primary: #547a38;
+	--color-primary: #547a38;
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 .dark {
-  --color-primary: #b7ef69;
+	--color-primary: #b7ef69;
 }
 
 .site-shell {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
 }
 
 .site-shell::before {
-  position: fixed;
-  z-index: -1;
-  inset: 0;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgb(183 239 105 / 9%), transparent 38rem),
-    linear-gradient(rgb(120 140 105 / 7%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(120 140 105 / 7%) 1px, transparent 1px);
-  background-size: auto, 48px 48px, 48px 48px;
-  content: '';
-  mask-image: linear-gradient(to bottom, black, transparent 82%);
-  pointer-events: none;
+	position: fixed;
+	z-index: -1;
+	inset: 0;
+	background-image:
+		radial-gradient(
+			ellipse at 50% 0%,
+			rgb(183 239 105 / 9%),
+			transparent 38rem
+		),
+		linear-gradient(rgb(120 140 105 / 7%) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(120 140 105 / 7%) 1px, transparent 1px);
+	background-size:
+		auto,
+		48px 48px,
+		48px 48px;
+	content: '';
+	mask-image: linear-gradient(to bottom, black, transparent 82%);
+	pointer-events: none;
 }
 
 .dark .site-shell::before {
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgb(183 239 105 / 10%), transparent 38rem),
-    linear-gradient(rgb(180 195 165 / 5%) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(180 195 165 / 5%) 1px, transparent 1px);
+	background-image:
+		radial-gradient(
+			ellipse at 50% 0%,
+			rgb(183 239 105 / 10%),
+			transparent 38rem
+		),
+		linear-gradient(rgb(180 195 165 / 5%) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(180 195 165 / 5%) 1px, transparent 1px);
 }
 
 .terminal-label {
-  color: var(--color-primary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-  text-transform: uppercase;
+	color: var(--color-primary);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	line-height: 1.5;
+	text-transform: uppercase;
 }
 
 .hero-title {
-  font-size: clamp(3.5rem, 9vw, 6.5rem);
-  font-weight: 750;
-  letter-spacing: -0.075em;
-  line-height: 0.95;
+	font-size: clamp(3.5rem, 9vw, 6.5rem);
+	font-weight: 750;
+	letter-spacing: -0.075em;
+	line-height: 0.95;
 }
 
 .hero-panel {
-  border: 1px solid rgb(120 140 105 / 22%);
-  background: linear-gradient(145deg, rgb(255 255 255 / 84%), rgb(245 247 239 / 62%));
-  box-shadow: 0 24px 70px rgb(34 50 24 / 8%);
+	border: 1px solid rgb(120 140 105 / 22%);
+	background: linear-gradient(
+		145deg,
+		rgb(255 255 255 / 84%),
+		rgb(245 247 239 / 62%)
+	);
+	box-shadow: 0 24px 70px rgb(34 50 24 / 8%);
 }
 
 .dark .hero-panel {
-  border-color: rgb(183 239 105 / 18%);
-  background: linear-gradient(145deg, rgb(26 31 24 / 94%), rgb(16 19 16 / 90%));
-  box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
+	border-color: rgb(183 239 105 / 18%);
+	background: linear-gradient(145deg, rgb(26 31 24 / 94%), rgb(16 19 16 / 90%));
+	box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
 }
 
 .metric-card {
-  border: 1px solid rgb(120 140 105 / 20%);
-  background: rgb(255 255 255 / 50%);
+	border: 1px solid rgb(120 140 105 / 20%);
+	background: rgb(255 255 255 / 50%);
 }
 
 .dark .metric-card {
-  border-color: rgb(180 195 165 / 13%);
-  background: rgb(255 255 255 / 3%);
+	border-color: rgb(180 195 165 / 13%);
+	background: rgb(255 255 255 / 3%);
 }
 
 .resume-hero {
-  border: 1px solid rgb(120 140 105 / 22%);
-  background:
-    radial-gradient(ellipse at 100% 0%, rgb(183 239 105 / 13%), transparent 50%),
-    linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(245 247 239 / 78%));
-  box-shadow: 0 24px 70px rgb(34 50 24 / 8%);
+	border: 1px solid rgb(120 140 105 / 22%);
+	background:
+		radial-gradient(
+			ellipse at 100% 0%,
+			rgb(183 239 105 / 13%),
+			transparent 50%
+		),
+		linear-gradient(145deg, rgb(255 255 255 / 92%), rgb(245 247 239 / 78%));
+	box-shadow: 0 24px 70px rgb(34 50 24 / 8%);
 }
 
 .dark .resume-hero {
-  border-color: rgb(183 239 105 / 18%);
-  background:
-    radial-gradient(ellipse at 100% 0%, rgb(183 239 105 / 12%), transparent 50%),
-    linear-gradient(145deg, rgb(26 31 24 / 96%), rgb(16 19 16 / 92%));
-  box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
+	border-color: rgb(183 239 105 / 18%);
+	background:
+		radial-gradient(
+			ellipse at 100% 0%,
+			rgb(183 239 105 / 12%),
+			transparent 50%
+		),
+		linear-gradient(145deg, rgb(26 31 24 / 96%), rgb(16 19 16 / 92%));
+	box-shadow: 0 24px 70px rgb(0 0 0 / 28%);
 }
 
 .resume-summary-stat {
-  border-left: 1px solid rgb(120 140 105 / 25%);
-  padding-left: 1rem;
+	border-left: 1px solid rgb(120 140 105 / 25%);
+	padding-left: 1rem;
 }
 
 .dark .resume-summary-stat {
-  border-color: rgb(183 239 105 / 24%);
+	border-color: rgb(183 239 105 / 24%);
 }
 
 .resume-section-heading {
-  margin-bottom: 2rem;
-  border-bottom: 1px solid rgb(120 140 105 / 22%);
-  padding-bottom: 1rem;
+	margin-bottom: 2rem;
+	border-bottom: 1px solid rgb(120 140 105 / 22%);
+	padding-bottom: 1rem;
 }
 
 .dark .resume-section-heading {
-  border-color: rgb(180 195 165 / 13%);
+	border-color: rgb(180 195 165 / 13%);
 }
 
 .resume-timeline-line {
-  background: linear-gradient(to bottom, var(--color-primary), rgb(120 140 105 / 10%));
-  opacity: 0.35;
+	background: linear-gradient(
+		to bottom,
+		var(--color-primary),
+		rgb(120 140 105 / 10%)
+	);
+	opacity: 0.35;
 }
 
 .resume-skill {
-  border: 1px solid rgb(120 140 105 / 20%);
-  background: linear-gradient(145deg, rgb(255 255 255 / 88%), rgb(247 248 243 / 72%));
-  box-shadow: 0 8px 24px rgb(34 50 24 / 5%);
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+	border: 1px solid rgb(120 140 105 / 20%);
+	background: linear-gradient(
+		145deg,
+		rgb(255 255 255 / 88%),
+		rgb(247 248 243 / 72%)
+	);
+	box-shadow: 0 8px 24px rgb(34 50 24 / 5%);
+	transition:
+		transform 180ms ease,
+		border-color 180ms ease,
+		box-shadow 180ms ease;
 }
 
 .resume-skill:hover {
-  transform: translateY(-3px);
-  border-color: rgb(84 122 56 / 45%);
-  box-shadow: 0 14px 30px rgb(34 50 24 / 10%);
+	transform: translateY(-3px);
+	border-color: rgb(84 122 56 / 45%);
+	box-shadow: 0 14px 30px rgb(34 50 24 / 10%);
 }
 
 .dark .resume-skill {
-  border-color: rgb(180 195 165 / 13%);
-  background: linear-gradient(145deg, rgb(255 255 255 / 5%), rgb(255 255 255 / 2%));
-  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+	border-color: rgb(180 195 165 / 13%);
+	background: linear-gradient(
+		145deg,
+		rgb(255 255 255 / 5%),
+		rgb(255 255 255 / 2%)
+	);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
 }
 
 .dark .resume-skill:hover {
-  border-color: rgb(183 239 105 / 35%);
-  box-shadow: 0 14px 30px rgb(0 0 0 / 24%);
+	border-color: rgb(183 239 105 / 35%);
+	box-shadow: 0 14px 30px rgb(0 0 0 / 24%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .resume-skill {
-    transition: none;
-  }
+	.resume-skill {
+		transition: none;
+	}
 }
 
 .christmas-hat {
-  position: absolute;
-  top: -0.65rem;
-  left: 0.1rem;
-  width: 1.45rem;
-  height: 1.45rem;
-  opacity: 0;
-  pointer-events: none;
-  transform: rotate(-18deg);
-  transition: opacity 200ms ease;
+	position: absolute;
+	top: -0.65rem;
+	left: 0.1rem;
+	width: 1.45rem;
+	height: 1.45rem;
+	opacity: 0;
+	pointer-events: none;
+	transform: rotate(-18deg);
+	transition: opacity 200ms ease;
 }
 
 .christmas-theme .christmas-hat {
-  opacity: 1;
+	opacity: 1;
 }
 
 .christmas-theme .christmas-tree::before {
-  content: ' 🎄';
+	content: ' 🎄';
 }

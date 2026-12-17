@@ -1,45 +1,50 @@
 import type { ManifestOptions } from 'vite-plugin-pwa'
 
 export const seoConfig = {
-  baseURL: 'https://alextrs.dev',
-  description: 'Alex Torres es un desarrollador web que le encanta crear aplicaciones web y móviles.',
-  type: 'website',
-  image: {
-    url: '/social_img.webp',
-    alt: 'Alex Torres, Desarrollador',
-    width: 1200,
-    height: 630
-  },
-  siteName: 'Alex Torres Dev',
-  twitter: {
-    card: 'summary_large_image'
-  }
+	baseURL: 'https://alextrs.dev',
+	locales: {
+		es: {
+			title: 'Alex Torres - Desarrollador de Software',
+			description:
+				'Desarrollador de Software, especializado en el desarrollo de aplicaciones web y móviles.'
+		},
+		en: {
+			title: 'Alex Torres - Software Developer',
+			description:
+				'Software developer specializing in web and mobile application development.'
+		}
+	},
+	type: 'website',
+	image: {
+		url: '/images/social_img.webp',
+		alt: 'Alex Torres, Desarrollador',
+		width: 1200,
+		height: 630
+	},
+	siteName: 'Alex Torres Dev',
+	themeColor: '#2c6f66',
+	twitter: {
+		card: 'summary_large_image'
+	}
 }
 
 export const manifest: Partial<ManifestOptions> = {
-  name: 'Alex Torres',
-  short_name: 'Alex Torres',
-  description: 'Alex Torres es un desarrollador web que le encanta crear aplicaciones web y móviles.',
-  theme_color: '#2c6f66',
-  background_color: '#2c6f66',
-  display: 'minimal-ui',
-  lang: 'es',
-  icons: [
-    /* {
-      src: '/images/favicon_192x192.png',
-      sizes: '192x192',
-      type: 'image/png'
-    },
-    {
-      src: '/images/favicon_512x512.png',
-      sizes: '512x512',
-      type: 'image/png'
-    },
-    {
-      src: '/images/favicon_512x512.png',
-      sizes: '512x512',
-      type: 'image/png',
-      purpose: 'any maskable'
-    } */
-  ]
+	name: 'Alex Torres',
+	short_name: 'Alex Torres',
+	description: seoConfig.locales.es.description,
+	theme_color: seoConfig.themeColor,
+	background_color: seoConfig.themeColor,
+	display: 'minimal-ui',
+	lang: 'es',
+	id: '/',
+	start_url: '/',
+	scope: '/',
+	icons: [
+		{
+			src: '/favicon.svg',
+			sizes: 'any',
+			type: 'image/svg+xml',
+			purpose: 'any'
+		}
+	]
 }

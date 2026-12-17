@@ -7,7 +7,9 @@ const t = useTranslations(lang)
 
 <nav>
 	<ul>
-		<li><a href={getLocalizedPath(lang)}>{t('nav.home')}</a></li>
+		<li>
+			<a href={getLocalizedPath(lang)}>{t('nav.home')}</a>
+		</li>
 		<li>
 			<a href={getLocalizedPath(lang, 'cv')}>{t('nav.cv')}</a>
 		</li>

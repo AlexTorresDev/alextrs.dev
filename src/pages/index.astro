@@ -1,88 +1,11 @@
 ---
+import HomePage from '@/components/HomePage.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import Card from '@/components/Card.astro'
-import Social from '@/components/Social.astro'
-
-import projects from '@/data/projects'
 import { getLangFromUrl } from '@/i18n/utils'
 
 const lang = getLangFromUrl(Astro.url)
 ---
 
 <BaseLayout>
-	<div class="grid items-center gap-12 pb-20 pt-6 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16 lg:pb-28">
-		<section>
-			<p class="terminal-label mb-6">&gt; perfil / desarrollador</p>
-			<h1 class="hero-title mb-5 text-neutral-900 dark:text-white">
-				Soy Alex<span class="text-primary">.</span>
-			</h1>
-			<p class="mb-6 max-w-2xl text-xl font-semibold text-neutral-700 md:text-2xl dark:text-neutral-200">
-				Desarrollador e ingeniero telemático
-			</p>
-			<p class="max-w-2xl text-base leading-8 text-neutral-600 md:text-lg dark:text-neutral-400">
-				Más de siete años de experiencia en desarrollo de aplicaciones móviles y web.
-				Me enfrenté a un reto de realizar un cambio de JSF a Angular, React y
-				SprintBoot para proyectos nuevos. Además desarrollé una aplicación móvil
-				para una empresa americana para el manejo de su flota y geolocalización.
-				Hice una plataforma móvil y web para la alcaldía municipal de Sopó, y he
-				aportado a proyectos de reconocidos bancos.
-			</p>
-			<div class="mt-8">
-				<Social />
-			</div>
-		</section>
-
-		<aside class="hero-panel rounded-3xl p-6 md:p-8">
-			<div class="mb-8 flex items-center justify-between border-b border-neutral-200/70 pb-4 dark:border-white/10">
-				<span class="terminal-label">&gt; resumen</span>
-				<span class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
-					<span class="h-2 w-2 rounded-full bg-primary"></span>
-					BOGOTÁ, CO
-				</span>
-			</div>
-			<div class="grid grid-cols-2 gap-3">
-				<div class="metric-card rounded-2xl p-4">
-					<p class="font-mono text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">7+</p>
-					<p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">Años de experiencia</p>
-				</div>
-				<div class="metric-card rounded-2xl p-4">
-					<p class="font-mono text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">Web</p>
-					<p class="mt-2 text-xs text-neutral-500 dark:text-neutral-400">y aplicaciones móviles</p>
-				</div>
-			</div>
-			<div class="mt-6">
-				<p class="terminal-label mb-3">&gt; tecnologías</p>
-				<div class="flex flex-wrap gap-2">
-					{['Java', 'Angular', 'React', 'Flutter', 'SQL'].map((technology) => (
-						<span class="rounded-lg border border-neutral-200/80 px-3 py-1.5 font-mono text-xs text-neutral-600 dark:border-white/10 dark:text-neutral-300">
-							{technology}
-						</span>
-					))}
-				</div>
-			</div>
-		</aside>
-	</div>
-
-	<section class="mb-12">
-		<div class="mb-8 flex flex-col gap-2 border-b border-neutral-200/70 pb-5 dark:border-white/10">
-			<p class="terminal-label">&gt; trabajo seleccionado</p>
-			<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">Proyectos</h2>
-		</div>
-
-		<div class="grid gap-5 md:grid-cols-2">
-			{
-				projects.map((project, index) => (
-					<Card
-						title={project.name}
-						img={project.image}
-						loading={index === 0 ? 'eager' : 'lazy'}
-						desc={project.description[lang]}
-						url={project.repo}
-						badge={project.status}
-						tags={[...project.tags, ...project.languages]}
-					/>
-				))
-			}
-		</div>
-	</section>
+	<HomePage lang={lang} />
 </BaseLayout>

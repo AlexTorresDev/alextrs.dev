@@ -67,9 +67,9 @@ export const skills = [
 		icon: Server,
 		tone: 'bg-green-500/20 text-green-600 dark:bg-green-400/25 dark:text-green-200'
 	},
-  {
-    label: 'Docker',
-    icon: Cloud,
-    tone: 'bg-blue-500/20 text-blue-600 dark:bg-blue-400/25 dark:text-blue-200'
-  }
+	{
+		label: 'Docker',
+		icon: Cloud,
+		tone: 'bg-blue-500/20 text-blue-600 dark:bg-blue-400/25 dark:text-blue-200'
+	}
 ]

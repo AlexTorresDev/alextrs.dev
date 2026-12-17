@@ -6,11 +6,12 @@ import preact from '@astrojs/preact'
 import { VitePWA } from 'vite-plugin-pwa'
 import { manifest, seoConfig } from './utils/seoConfig'
 import tailwindcss from '@tailwindcss/vite'
+import { defaultLang, languages } from './src/i18n/ui'
 
 export default defineConfig({
 	i18n: {
-		locales: ['es', 'en'],
-		defaultLocale: 'es',
+		locales: Object.keys(languages),
+		defaultLocale: defaultLang
 	},
 	site: seoConfig.baseURL,
 	integrations: [sitemap(), preact()],

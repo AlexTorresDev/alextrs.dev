@@ -1,6 +1,18 @@
 ---
 import { Image } from 'astro:assets'
 import Badge from '@/components/Badge.astro'
+import type { ProjectStatus } from '@/data/projects'
+
+type Props = {
+	title: string
+	img?: string
+	desc: string
+	url: string
+	badge?: ProjectStatus | 'coming-soon'
+	tags?: string[]
+	target?: string
+	loading?: 'eager' | 'lazy'
+}
 
 const {
 	title,
@@ -11,7 +23,7 @@ const {
 	tags,
 	target = '_blank',
 	loading = 'lazy'
-} = Astro.props
+}: Props = Astro.props
 ---
 
 <a
@@ -20,21 +32,19 @@ const {
 	rel={target === '_blank' ? 'noopener noreferrer' : undefined}
 	class="group flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/80 shadow-[0_8px_35px_rgba(20,30,15,0.06)] backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-primary/45 hover:shadow-[0_20px_55px_rgba(20,30,15,0.12)] dark:border-white/10 dark:bg-white/[0.035] dark:shadow-[0_12px_40px_rgba(0,0,0,0.15)] dark:hover:border-primary/35 dark:hover:shadow-[0_24px_65px_rgba(0,0,0,0.3)]"
 >
-	{
-		img && (
-			<div class="project-image-frame relative aspect-16/10 w-full overflow-hidden border-b border-neutral-200/70 dark:border-white/10">
-				<Image
-					class="h-full w-full object-cover overflow-hidden rounded-3xl p-3 transition duration-500 group-hover:scale-[1.03] sm:p-5"
-					src={img}
-					alt={`${title} preview`}
-					format="webp"
-					width={750}
-					height={468}
-					loading={loading}
-				/>
-			</div>
-		)
-	}
+	{img && (
+		<div class="project-image-frame relative aspect-16/10 w-full overflow-hidden border-b border-neutral-200/70 dark:border-white/10">
+			<Image
+				class="h-full w-full object-cover overflow-hidden rounded-3xl p-3 transition duration-500 group-hover:scale-[1.03] sm:p-5"
+				src={img}
+				alt={`${title} preview`}
+				format="webp"
+				width={750}
+				height={468}
+				loading={loading}
+			/>
+		</div>
+	)}
 
 	<div class="flex flex-1 flex-col p-5 sm:p-6">
 		<div class="flex items-start justify-between gap-3">
@@ -50,13 +60,11 @@ const {
 
 		<div class="mt-auto flex items-end justify-between gap-4 pt-5 dark:border-white/10">
 			<div class="flex flex-wrap gap-2">
-				{
-					tags?.map((tag: string) => (
-						<span class="rounded-md border border-neutral-200/80 bg-neutral-50/80 px-2.5 py-1 font-mono text-[0.68rem] font-medium text-neutral-600 dark:border-white/10 dark:bg-white/[0.035] dark:text-neutral-300">
-							{tag}
-						</span>
-					))
-				}
+				{tags?.map((tag: string) => (
+					<span class="rounded-md border border-neutral-200/80 bg-neutral-50/80 px-2.5 py-1 font-mono text-[0.68rem] font-medium text-neutral-600 dark:border-white/10 dark:bg-white/[0.035] dark:text-neutral-300">
+						{tag}
+					</span>
+				))}
 			</div>
 			<span
 				class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-200/80 text-neutral-500 transition group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-primary dark:border-white/10 dark:text-neutral-400"
@@ -81,13 +89,21 @@ const {
 <style>
 	.project-image-frame {
 		background:
-			radial-gradient(ellipse at 50% 40%, rgb(183 239 105 / 9%), transparent 70%),
+			radial-gradient(
+				ellipse at 50% 40%,
+				rgb(183 239 105 / 9%),
+				transparent 70%
+			),
 			linear-gradient(135deg, rgb(245 247 239), rgb(233 237 225));
 	}
 
 	:global(.dark) .project-image-frame {
 		background:
-			radial-gradient(ellipse at 50% 40%, rgb(183 239 105 / 8%), transparent 70%),
+			radial-gradient(
+				ellipse at 50% 40%,
+				rgb(183 239 105 / 8%),
+				transparent 70%
+			),
 			linear-gradient(135deg, #171b16, #101310);
 	}
 </style>

@@ -1,7 +1,6 @@
 import { defineMiddleware } from 'astro:middleware'
-
-const locales = ['es', 'en'] as const
-const defaultLocale = 'es'
+import { defaultLang } from './i18n/ui'
+import { isLanguage } from './i18n/utils'
 
 export const onRequest = defineMiddleware((context, next) => {
 	const { pathname, search } = context.url
@@ -25,12 +24,12 @@ export const onRequest = defineMiddleware((context, next) => {
 	const segments = pathname.split('/').filter(Boolean)
 	const [maybeLocale, ...rest] = segments
 
-	if (maybeLocale === defaultLocale) {
+	if (maybeLocale === defaultLang) {
 		const canonicalPath = rest.length > 0 ? `/${rest.join('/')}` : '/'
 		return context.redirect(`${canonicalPath}${search}`, 301)
 	}
 
-	if (locales.includes(maybeLocale as (typeof locales)[number])) {
+	if (isLanguage(maybeLocale)) {
 		return next()
 	}
 

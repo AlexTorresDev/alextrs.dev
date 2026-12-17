@@ -1,5 +1,11 @@
 ---
-import { Briefcase, GraduationCap, Laptop, LaptopMinimal, Users } from '@lucide/astro'
+import {
+	Briefcase,
+	GraduationCap,
+	Laptop,
+	LaptopMinimal,
+	Users
+} from '@lucide/astro'
 
 type Props = {
 	title: string
@@ -12,20 +18,25 @@ type Props = {
 const { title, date, subtitle, modality, side = 'right' }: Props = Astro.props
 
 const lowerTitle = title.toLowerCase()
-const Icon = lowerTitle.includes('ingeniero') ||
+const isEducationEntry =
+	lowerTitle.includes('ingeniero') ||
+	lowerTitle.includes('engineer') ||
 	lowerTitle.includes('tecnologo') ||
-	lowerTitle.includes('tecnólogo')
+	lowerTitle.includes('tecnólogo') ||
+	lowerTitle.includes('technologist')
+const Icon = isEducationEntry
 	? GraduationCap
-	: lowerTitle.includes('desarrollador')
+	: lowerTitle.includes('desarrollador') || lowerTitle.includes('developer')
 		? Laptop
 		: Briefcase
 
 const lowerModality = modality ? modality.toLowerCase() : ''
-const ModalityIcon = lowerModality.includes('remoto')
-	? LaptopMinimal
-	: lowerModality.includes('hibrido') || lowerModality.includes('híbrido')
-		? Users
-		: null
+const isRemote =
+	lowerModality.includes('remoto') || lowerModality.includes('remote')
+const isHybrid = ['hibrido', 'híbrido', 'hybrid'].some((keyword) =>
+	lowerModality.includes(keyword)
+)
+const ModalityIcon = isRemote ? LaptopMinimal : isHybrid ? Users : null
 
 const MarkerIcon = ModalityIcon || Icon
 ---
@@ -33,9 +44,7 @@ const MarkerIcon = ModalityIcon || Icon
 <li
 	class:list={[
 		'relative mb-10 md:w-1/2',
-		side === 'left'
-			? 'md:mr-auto md:pr-10'
-			: 'md:ml-auto md:pl-10'
+		side === 'left' ? 'md:mr-auto md:pr-10' : 'md:ml-auto md:pl-10'
 	]}
 >
 	<div
@@ -49,7 +58,9 @@ const MarkerIcon = ModalityIcon || Icon
 		<div
 			class:list={[
 				'order-2 text-sm text-neutral-500 dark:text-neutral-400 md:order-2',
-				side === 'left' ? 'md:order-1 md:text-right md:pr-5' : 'md:order-2 md:pl-5'
+				side === 'left'
+					? 'md:order-1 md:text-right md:pr-5'
+					: 'md:order-2 md:pl-5'
 			]}
 		>
 			{date && (
