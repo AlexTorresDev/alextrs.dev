@@ -7,6 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import { manifest, seoConfig } from './utils/seoConfig'
 import tailwindcss from '@tailwindcss/vite'
 import { defaultLang, languages } from './src/i18n/ui'
+import mdx from '@astrojs/mdx'
 
 export default defineConfig({
 	i18n: {
@@ -14,7 +15,7 @@ export default defineConfig({
 		defaultLocale: defaultLang
 	},
 	site: seoConfig.baseURL,
-	integrations: [sitemap(), preact()],
+	integrations: [sitemap(), preact(), mdx()],
 	vite: {
 		plugins: [
 			VitePWA({

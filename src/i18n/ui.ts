@@ -22,6 +22,7 @@ export const ui = {
 		'home.projects': 'Proyectos',
 		'nav.home': 'Inicio',
 		'nav.cv': 'Hoja de vida',
+		'nav.blog': 'Blog',
 		'nav.menu': 'Menú',
 		'nav.open-menu': 'Abrir menú',
 		'nav.close-menu': 'Cerrar menú',
@@ -31,7 +32,14 @@ export const ui = {
 		development: 'En desarrollo',
 		paused: 'En pausa',
 		cancelled: 'Cancelado',
-		'coming-soon': 'Próximamente'
+		'coming-soon': 'Próximamente',
+		'blog.eyebrow': '> notas / desarrollo',
+		'blog.title': 'Blog',
+		'blog.description':
+			'Artículos sobre desarrollo de software, aplicaciones móviles y tecnología.',
+		'blog.read': 'Leer artículo',
+		'blog.back': 'Volver al blog',
+		'blog.updated': 'Actualizado'
 	},
 	en: {
 		'home.greeting': "I'm Alex",
@@ -47,6 +55,7 @@ export const ui = {
 		'home.projects': 'Projects',
 		'nav.home': 'Home',
 		'nav.cv': 'CV',
+		'nav.blog': 'Blog',
 		'nav.menu': 'Menu',
 		'nav.open-menu': 'Open menu',
 		'nav.close-menu': 'Close menu',
@@ -56,6 +65,13 @@ export const ui = {
 		development: 'In development',
 		paused: 'Paused',
 		cancelled: 'Cancelled',
-		'coming-soon': 'Coming soon'
+		'coming-soon': 'Coming soon',
+		'blog.eyebrow': '> notes / development',
+		'blog.title': 'Blog',
+		'blog.description':
+			'Articles about software development, mobile applications and technology.',
+		'blog.read': 'Read article',
+		'blog.back': 'Back to blog',
+		'blog.updated': 'Updated'
 	}
 } as const

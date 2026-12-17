@@ -18,6 +18,27 @@ test('English home and resume render in English', async () => {
 	assert.doesNotMatch(resume, /Consultor|En remoto|Ene 2023/)
 })
 
+test('bilingual blog routes render Markdown articles', async () => {
+	const spanishIndex = await readFile(join(dist, 'blog', 'index.html'), 'utf8')
+	const englishIndex = await readFile(
+		join(dist, 'en', 'blog', 'index.html'),
+		'utf8'
+	)
+	const spanishPost = await readFile(
+		join(dist, 'blog', 'reusable-flutter-types', 'index.html'),
+		'utf8'
+	)
+	const englishPost = await readFile(
+		join(dist, 'en', 'blog', 'reusable-flutter-types', 'index.html'),
+		'utf8'
+	)
+
+	assert.match(spanishIndex, /Cómo estructurar tipos reutilizables en Flutter/)
+	assert.match(englishIndex, /How to structure reusable types in Flutter/)
+	assert.match(spanishPost, /Empieza por el dominio/)
+	assert.match(englishPost, /Start with the domain/)
+})
+
 test('manifest icons point to generated assets', async () => {
 	const manifest = JSON.parse(
 		await readFile(join(dist, 'manifest.webmanifest'), 'utf8')

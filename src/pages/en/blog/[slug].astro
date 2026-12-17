@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import { getLocalizedPath, useTranslations } from '@/i18n/utils'
+import { isBlogEnabled } from '@/config'
+
+export async function getStaticPaths() {
+	if (!isBlogEnabled()) return []
+	const posts = await getCollection('blog')
+	return posts
+		.filter((post) => post.id.startsWith('en/'))
+		.map((post) => ({
+			params: { slug: post.id.replace(/^en\//, '') },
+			props: { post }
+		}))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+const lang = 'en'
+const t = useTranslations(lang)
+---
+
+<BaseLayout
+	title={`${post.data.title} | Alex Torres`}
+	description={post.data.description}
+	image={post.data.image}
+>
+	<article class="mx-auto max-w-3xl">
+		<a
+			href={getLocalizedPath(lang, 'blog')}
+			class="terminal-label inline-flex items-center transition hover:text-primary"
+		>
+			← {t('blog.back')}
+		</a>
+		<header class="mt-6 border-b border-neutral-200 pb-8 dark:border-white/10">
+			<time datetime={post.data.pubDate.toISOString()} class="terminal-label">
+				{post.data.pubDate.toLocaleDateString('en-US', {
+					year: 'numeric',
+					month: 'long',
+					day: 'numeric'
+				})}
+			</time>
+			<h1 class="mt-4 text-4xl font-extrabold leading-tight tracking-tight text-neutral-900 md:text-6xl dark:text-white">
+				{post.data.title}
+			</h1>
+			<p class="mt-5 text-xl leading-8 text-neutral-600 dark:text-neutral-400">
+				{post.data.description}
+			</p>
+		</header>
+		{post.data.image && (
+			<img
+				src={post.data.image}
+				alt=""
+				width="960"
+				height="540"
+				class="my-8 aspect-video w-full rounded-2xl object-cover"
+			/>
+		)}
+		<div class="mt-8 text-[1.0625rem] leading-[1.85] text-neutral-600 dark:text-neutral-300 [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-[0.2em] [&_blockquote]:border-l-[3px] [&_blockquote]:border-primary [&_blockquote]:pl-5 [&_blockquote]:text-neutral-500 [&_blockquote]:italic dark:[&_blockquote]:text-neutral-400 [&_code]:rounded-md [&_code]:bg-neutral-200 [&_code]:px-[0.35em] [&_code]:py-[0.15em] [&_code]:font-mono [&_code]:text-[0.9em] dark:[&_code]:bg-white/8 [&_h2]:scroll-mt-28 [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:text-3xl [&_h2]:font-[750] [&_h2]:leading-tight [&_h2]:text-neutral-800 dark:[&_h2]:text-neutral-100 [&_h3]:scroll-mt-28 [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:text-[1.35rem] [&_h3]:font-[750] [&_h3]:leading-tight [&_h3]:text-neutral-800 dark:[&_h3]:text-neutral-100 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-5 [&_pre]:my-5 [&_pre]:overflow-x-auto [&_pre]:rounded-[0.9rem] [&_pre]:border [&_pre]:border-neutral-500/20 [&_pre]:bg-neutral-900 [&_pre]:p-5 [&_pre]:text-neutral-100 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-5 [&_ol]:my-5 [&_blockquote]:my-5">
+			<Content />
+		</div>
+	</article>
+</BaseLayout>

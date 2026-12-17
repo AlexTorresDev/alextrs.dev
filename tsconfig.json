@@ -7,6 +7,7 @@
 		"jsx": "react-jsx",
 		"jsxImportSource": "preact",
 		"paths": {
+			"@/config": ["./src/config.ts"],
 			"@/components/*": ["./src/components/*"],
 			"@/pages/*": ["./src/pages/*"],
 			"@/styles/*": ["./src/styles/*"],

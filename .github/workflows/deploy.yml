@@ -38,6 +38,8 @@ jobs:
         run: pnpm format:check
       - name: Build and test site
         run: pnpm test
+        env:
+          PUBLIC_BLOG_ENABLED: ${{ vars.PUBLIC_BLOG_ENABLED || 'true' }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
         with:

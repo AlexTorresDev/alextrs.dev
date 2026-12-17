@@ -9,6 +9,7 @@ import {
 import LanguageDropdown from './LanguageDropdown'
 import Logo from './Logo.astro'
 import ThemeSwitcher from './ThemeSwitcher.astro'
+import { isBlogEnabled } from '@/config'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
@@ -16,7 +17,10 @@ const route = getRouteWithoutLocale(Astro.url)
 const currentPath = getLocalizedPath(lang, route)
 const navItems = [
 	{ href: getLocalizedPath(lang), label: t('nav.home') },
-	{ href: getLocalizedPath(lang, 'cv'), label: t('nav.cv') }
+	{ href: getLocalizedPath(lang, 'cv'), label: t('nav.cv') },
+	...(isBlogEnabled()
+		? [{ href: getLocalizedPath(lang, 'blog'), label: t('nav.blog') }]
+		: [])
 ]
 ---
 
@@ -141,7 +145,7 @@ const navItems = [
 							class={`block rounded-xl border px-3 py-3 transition hover:bg-neutral-100 dark:hover:bg-white/5 ${
 								item.href === currentPath
 									? 'border-primary/50 bg-primary/10 text-primary dark:border-primary/40 dark:bg-primary/10 dark:text-primary'
-									: 'border-neutral-200/70 bg-neutral-50/80 dark:border-white/10 dark:bg-white/[0.03]'
+									: 'border-neutral-200/70 bg-neutral-50/80 dark:border-white/10 dark:bg-white/3'
 							}`}
 						>
 							{item.label}
