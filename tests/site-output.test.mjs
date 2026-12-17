@@ -4,6 +4,9 @@ import { join } from 'node:path'
 import test from 'node:test'
 
 const dist = join(import.meta.dirname, '..', 'dist')
+const blogEnabled = !['false', '0'].includes(
+	(process.env.PUBLIC_BLOG_ENABLED ?? 'true').toLowerCase()
+)
 
 test('English home and resume render in English', async () => {
 	const home = await readFile(join(dist, 'en', 'index.html'), 'utf8')
@@ -24,6 +27,19 @@ test('bilingual blog routes render Markdown articles', async () => {
 		join(dist, 'en', 'blog', 'index.html'),
 		'utf8'
 	)
+
+	if (!blogEnabled) {
+		assert.match(spanishIndex, /¡Página no encontrada!/)
+		assert.match(englishIndex, /¡Página no encontrada!/)
+		await assert.rejects(
+			access(join(dist, 'blog', 'reusable-flutter-types', 'index.html'))
+		)
+		await assert.rejects(
+			access(join(dist, 'en', 'blog', 'reusable-flutter-types', 'index.html'))
+		)
+		return
+	}
+
 	const spanishPost = await readFile(
 		join(dist, 'blog', 'reusable-flutter-types', 'index.html'),
 		'utf8'
