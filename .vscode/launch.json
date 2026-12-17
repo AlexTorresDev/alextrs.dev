@@ -5,11 +5,6 @@
 			"command": "./node_modules/.bin/astro dev --open",
 			"name": "Development server",
 			"request": "launch",
-			"serverReadyAction": {
-				"action": "debugWithChrome",
-				"pattern": "Local\\s+(https?://\\S+)",
-				"uriFormat": "%s"
-			},
 			"type": "node-terminal",
 		}
 	]

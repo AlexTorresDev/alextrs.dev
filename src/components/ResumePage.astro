@@ -13,9 +13,11 @@ const content = resumeContent[lang]
 ---
 
 <section class="cv-page">
-	<header class="resume-hero mb-16 grid gap-8 rounded-3xl p-7 md:grid-cols-[1.4fr_0.6fr] md:items-end md:p-10">
+	<header class="mb-16 grid gap-8 rounded-3xl border border-[rgb(120_140_105/22%)] p-7 shadow-[0_24px_70px_rgb(34_50_24/8%)] md:grid-cols-[1.4fr_0.6fr] md:items-end md:p-10 dark:border-[rgb(183_239_105/18%)] dark:shadow-[0_24px_70px_rgb(0_0_0/28%)] bg-[radial-gradient(ellipse_at_100%_0%,rgb(183_239_105/13%),transparent_50%),linear-gradient(145deg,rgb(255_255_255/92%),rgb(245_247_239/78%))] dark:bg-[radial-gradient(ellipse_at_100%_0%,rgb(183_239_105/12%),transparent_50%),linear-gradient(145deg,rgb(26_31_24/96%),rgb(16_19_16/92%))]">
 		<div>
-			<p class="terminal-label mb-5">{content.profileLabel}</p>
+			<p class="mb-5 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{content.profileLabel}
+			</p>
 			<h1 class="text-4xl font-bold tracking-tight text-neutral-900 md:text-6xl dark:text-white">
 				{content.title}
 				<span class="text-primary">.</span>
@@ -25,7 +27,7 @@ const content = resumeContent[lang]
 			</p>
 		</div>
 		<div class="grid grid-cols-2 gap-6 pt-6 md:pl-6 md:pt-0">
-			<div class="resume-summary-stat">
+			<div class="border-l border-[rgb(120_140_105/25%)] pl-4 dark:border-[rgb(183_239_105/24%)]">
 				<p class="font-mono text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white">
 					7+
 				</p>
@@ -33,7 +35,7 @@ const content = resumeContent[lang]
 					{content.experienceYears}
 				</p>
 			</div>
-			<div class="resume-summary-stat">
+			<div class="border-l border-[rgb(120_140_105/25%)] pl-4 dark:border-[rgb(183_239_105/24%)]">
 				<p class="font-mono text-4xl font-semibold tracking-tight text-neutral-900 dark:text-white">
 					2019
 				</p>
@@ -45,16 +47,24 @@ const content = resumeContent[lang]
 	</header>
 
 	<section class="mb-16">
-		<div class="resume-section-heading">
-			<p class="terminal-label mb-2">{content.careerLabel}</p>
-			<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+		<div class="mb-8 border-b border-[rgb(120_140_105/22%)] pb-4 dark:border-[rgb(180_195_165/13%)]">
+			<p class="mb-2 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{content.careerLabel}
+			</p>
+			<h2 class="flex items-center gap-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+				<img
+					src="/images/ball.webp"
+					alt=""
+					aria-hidden="true"
+					class="christmas-tree h-8 w-8 shrink-0 object-contain"
+				/>
 				{content.experienceTitle}
 			</h2>
 		</div>
 
 		<div class="resume-timeline relative mx-auto max-w-5xl">
 			<span
-				class="resume-timeline-line absolute bottom-0 left-3 top-0 w-px md:left-1/2"
+				class="absolute bottom-0 left-3 top-0 w-px opacity-35 md:left-1/2 bg-[linear-gradient(to_bottom,var(--color-primary),rgb(120_140_105/10%))]"
 				aria-hidden="true"
 			></span>
 			<ol class="relative space-y-8">
@@ -85,16 +95,24 @@ const content = resumeContent[lang]
 	</section>
 
 	<section class="mb-16">
-		<div class="resume-section-heading">
-			<p class="terminal-label mb-2">{content.educationLabel}</p>
-			<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+		<div class="mb-8 border-b border-[rgb(120_140_105/22%)] pb-4 dark:border-[rgb(180_195_165/13%)]">
+			<p class="mb-2 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{content.educationLabel}
+			</p>
+			<h2 class="flex items-center gap-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+				<img
+					src="/images/ball.webp"
+					alt=""
+					aria-hidden="true"
+					class="christmas-tree h-8 w-8 shrink-0 object-contain"
+				/>
 				{content.educationTitle}
 			</h2>
 		</div>
 
 		<div class="resume-timeline relative mx-auto max-w-5xl">
 			<span
-				class="resume-timeline-line absolute bottom-0 left-3 top-0 w-px md:left-1/2"
+				class="absolute bottom-0 left-3 top-0 w-px opacity-35 md:left-1/2 bg-[linear-gradient(to_bottom,var(--color-primary),rgb(120_140_105/10%))]"
 				aria-hidden="true"
 			></span>
 			<ol class="relative space-y-8">
@@ -111,15 +129,23 @@ const content = resumeContent[lang]
 	</section>
 
 	<section class="mb-12">
-		<div class="resume-section-heading">
-			<p class="terminal-label mb-2">{content.skillsLabel}</p>
-			<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+		<div class="mb-8 border-b border-[rgb(120_140_105/22%)] pb-4 dark:border-[rgb(180_195_165/13%)]">
+			<p class="mb-2 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{content.skillsLabel}
+			</p>
+			<h2 class="flex items-center gap-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+				<img
+					src="/images/ball.webp"
+					alt=""
+					aria-hidden="true"
+					class="christmas-tree h-8 w-8 shrink-0 object-contain"
+				/>
 				{content.skillsTitle}
 			</h2>
 		</div>
 		<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 			{skills.map(({ label, icon: Icon, tone }) => (
-				<li class="resume-skill flex items-center gap-3 rounded-2xl px-4 py-3 text-neutral-800 dark:text-neutral-200">
+				<li class="flex items-center gap-3 rounded-2xl border border-[rgb(120_140_105/20%)] px-4 py-3 text-neutral-800 shadow-[0_8px_24px_rgb(34_50_24/5%)] transition-[transform,border-color,box-shadow] duration-180 ease hover:-translate-y-0.75 hover:border-[rgb(84_122_56/45%)] hover:shadow-[0_14px_30px_rgb(34_50_24/10%)] motion-reduce:transition-none bg-[linear-gradient(145deg,rgb(255_255_255/88%),rgb(247_248_243/72%))] dark:border-[rgb(180_195_165/13%)] dark:text-neutral-200 dark:shadow-[0_8px_24px_rgb(0_0_0/12%)] dark:hover:border-[rgb(183_239_105/35%)] dark:hover:shadow-[0_14px_30px_rgb(0_0_0/24%)] dark:bg-[linear-gradient(145deg,rgb(255_255_255/5%),rgb(255_255_255/2%))]">
 					<span
 						class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tone}`}
 					>

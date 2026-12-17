@@ -6,19 +6,21 @@ import { getLangFromUrl, useTranslations } from '@/i18n/utils'
 
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
+const year = new Date().getFullYear()
 ---
 
 <footer class="border-t border-neutral-200/70 dark:border-white/10">
 	<div class="mx-auto flex w-full max-w-7xl flex-col items-center gap-5 px-6 py-8 md:flex-row md:justify-between md:gap-0">
-		<span class="text-sm text-neutral-500 sm:text-center dark:text-neutral-400">
-			{t('footer.copyright-1')}
-			<span class="font-bold"> Alex Torres </span>
-			{t('footer.copyright-2')}
+		<div class="flex flex-col items-start gap-2">
+			<span class="text-sm text-neutral-500 sm:text-center dark:text-neutral-400">
+				{t('footer.license-code')}. {t('footer.license-content')} © {year} Alex
+				Torres, {t('footer.license-rights')}.
+			</span>
 
-			<span class="mx-1.5 inline-flex rounded-full border border-neutral-200/80 px-2 py-0.5 font-mono text-[0.65rem] font-semibold text-neutral-500 dark:border-white/10 dark:text-neutral-400">
+			<span class="inline-flex rounded-full border border-neutral-200/80 px-2 py-0.5 font-mono text-[0.65rem] font-semibold text-neutral-500 dark:border-white/10 dark:text-neutral-400">
 				v{packageJson.version}
 			</span>
-		</span>
+		</div>
 
 		<Social inFooter />
 	</div>

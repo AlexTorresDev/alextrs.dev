@@ -25,6 +25,22 @@ const navItems = [
 ---
 
 <header class="sticky top-0 z-30 w-full border-b border-neutral-200/70 bg-neutral-50/85 backdrop-blur-xl dark:border-white/10 dark:bg-[#0b0d0b]/85">
+	<div class="pointer-events-none absolute inset-0 z-31" aria-hidden="true">
+		<span class="absolute left-[clamp(0.25rem,5vw,5rem)] -top-2 block h-[14.4rem] w-45 origin-[50%_0] max-md:left-auto max-md:right-12 max-md:h-[9.6rem] max-md:w-30 motion-reduce:animate-none animate-[ornament-sway-left_3.2s_ease-in-out_infinite_alternate]">
+			<img
+				src="/images/ornaments.webp"
+				alt=""
+				class="h-full w-full object-fill mix-blend-multiply dark:mix-blend-screen [clip-path:polygon(0%_0%,50%_0%,50%_60%,68%_70%,75%_80%,60%_100%,0%_100%)]"
+			/>
+		</span>
+		<span class="absolute left-[clamp(0.25rem,5vw,5rem)] -top-2 block h-[14.4rem] w-45 origin-[50%_0] motion-reduce:animate-none max-md:left-auto max-md:right-8 max-md:h-[9.6rem] max-md:w-30 animate-[ornament-sway-right_2.8s_ease-in-out_infinite_alternate]">
+			<img
+				src="/images/ornaments.webp"
+				alt=""
+				class="h-full w-full object-fill mix-blend-multiply dark:mix-blend-screen [clip-path:polygon(52%_0,80%_0,80%_69%,52%_69%)]"
+			/>
+		</span>
+	</div>
 	<div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 		<div class="flex items-center gap-3">
 			<button
@@ -225,9 +241,3 @@ const navItems = [
 
 	document.addEventListener('astro:page-load', () => setMenuOpen(false))
 </script>
-
-<style>
-	body.nav-open {
-		overflow: hidden;
-	}
-</style>

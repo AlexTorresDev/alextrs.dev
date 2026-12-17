@@ -15,8 +15,10 @@ const t = useTranslations(lang)
 
 <div class="grid items-center gap-12 pb-20 pt-6 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16 lg:pb-28">
 	<section>
-		<p class="terminal-label mb-6">{t('home.eyebrow')}</p>
-		<h1 class="hero-title mb-5 text-neutral-900 dark:text-white">
+		<p class="mb-6 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+			{t('home.eyebrow')}
+		</p>
+		<h1 class="mb-5 text-[clamp(3.5rem,9vw,6.5rem)] font-[750] leading-[0.95] tracking-[-0.075em] text-neutral-900 dark:text-white">
 			{t('home.greeting')}
 			<span class="text-primary">.</span>
 		</h1>
@@ -31,16 +33,18 @@ const t = useTranslations(lang)
 		</div>
 	</section>
 
-	<aside class="hero-panel rounded-3xl p-6 md:p-8">
+	<aside class="rounded-3xl border border-[rgb(120_140_105/22%)] p-6 shadow-[0_24px_70px_rgb(34_50_24/8%)] md:p-8 dark:border-[rgb(183_239_105/18%)] dark:bg-[linear-gradient(145deg,rgb(26_31_24/94%),rgb(16_19_16/90%))] dark:shadow-[0_24px_70px_rgb(0_0_0/28%)] bg-[linear-gradient(145deg,rgb(255_255_255/84%),rgb(245_247_239/62%))]">
 		<div class="mb-8 flex items-center justify-between border-b border-neutral-200/70 pb-4 dark:border-white/10">
-			<span class="terminal-label">{t('home.summary')}</span>
+			<span class="font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{t('home.summary')}
+			</span>
 			<span class="inline-flex items-center gap-2 font-mono text-xs text-neutral-500 dark:text-neutral-400">
 				<span class="h-2 w-2 rounded-full bg-primary"></span>
 				BOGOTÁ, CO
 			</span>
 		</div>
 		<div class="grid grid-cols-2 gap-3">
-			<div class="metric-card rounded-2xl p-4">
+			<div class="rounded-2xl border border-[rgb(120_140_105/20%)] bg-white/50 p-4 dark:border-[rgb(180_195_165/13%)] dark:bg-white/3">
 				<p class="font-mono text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
 					7+
 				</p>
@@ -48,7 +52,7 @@ const t = useTranslations(lang)
 					{t('home.experience')}
 				</p>
 			</div>
-			<div class="metric-card rounded-2xl p-4">
+			<div class="rounded-2xl border border-[rgb(120_140_105/20%)] bg-white/50 p-4 dark:border-[rgb(180_195_165/13%)] dark:bg-white/3">
 				<p class="font-mono text-3xl font-semibold tracking-tight text-neutral-900 dark:text-white">
 					Web
 				</p>
@@ -58,7 +62,9 @@ const t = useTranslations(lang)
 			</div>
 		</div>
 		<div class="mt-6">
-			<p class="terminal-label mb-3">{t('home.technologies')}</p>
+			<p class="mb-3 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{t('home.technologies')}
+			</p>
 			<div class="flex flex-wrap gap-2">
 				{['Java', 'Angular', 'React', 'Flutter', 'SQL'].map((technology) => (
 					<span class="rounded-lg border border-neutral-200/80 px-3 py-1.5 font-mono text-xs text-neutral-600 dark:border-white/10 dark:text-neutral-300">
@@ -72,8 +78,16 @@ const t = useTranslations(lang)
 
 <section class="mb-12">
 	<div class="mb-8 flex flex-col gap-2 border-b border-neutral-200/70 pb-5 dark:border-white/10">
-		<p class="terminal-label">{t('home.selected-work')}</p>
-		<h2 class="text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+		<p class="font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+			{t('home.selected-work')}
+		</p>
+		<h2 class="flex items-center gap-3 text-3xl font-bold tracking-tight text-neutral-900 md:text-4xl dark:text-white">
+			<img
+				src="/images/ball.webp"
+				alt=""
+				aria-hidden="true"
+				class="christmas-tree h-8 w-8 shrink-0 object-contain"
+			/>
 			{t('home.projects')}
 		</h2>
 	</div>

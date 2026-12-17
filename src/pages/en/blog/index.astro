@@ -19,7 +19,9 @@ const blogEnabled = isBlogEnabled()
 		description={t('blog.description')}
 	>
 		<section class="mb-10">
-			<p class="terminal-label mb-4">{t('blog.eyebrow')}</p>
+			<p class="mb-4 font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary">
+				{t('blog.eyebrow')}
+			</p>
 			<h1 class="text-4xl font-extrabold tracking-tight text-neutral-900 md:text-5xl dark:text-white">
 				{t('blog.title')}
 			</h1>
@@ -32,7 +34,7 @@ const blogEnabled = isBlogEnabled()
 			{posts.map((post) => {
 				const slug = post.id.replace(/^en\//, '')
 				return (
-					<article class="hero-panel overflow-hidden rounded-2xl">
+					<article class="overflow-hidden rounded-2xl border border-[rgb(120_140_105/22%)] shadow-[0_24px_70px_rgb(34_50_24/8%)] bg-[linear-gradient(145deg,rgb(255_255_255/84%),rgb(245_247_239/62%))] dark:border-[rgb(183_239_105/18%)] dark:bg-[linear-gradient(145deg,rgb(26_31_24/94%),rgb(16_19_16/90%))] dark:shadow-[0_24px_70px_rgb(0_0_0/28%)]">
 						{post.data.image && (
 							<img
 								src={post.data.image}
@@ -46,7 +48,7 @@ const blogEnabled = isBlogEnabled()
 						<div class="p-6">
 							<time
 								datetime={post.data.pubDate.toISOString()}
-								class="terminal-label"
+								class="font-mono text-xs font-semibold uppercase leading-normal tracking-[0.12em] text-primary"
 							>
 								{post.data.pubDate.toLocaleDateString('en-US', {
 									year: 'numeric',
